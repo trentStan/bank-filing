@@ -1,0 +1,16 @@
+{
+  "name": "bank-filing-system",
+  "version": "1.0.0",
+  "description": "This is a filing system that receives, validates and securely saves a sensitive file to an SFTP server",
+  "license": "ISC",
+  "author": "Trent Stanley",
+  "type": "commonjs",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node main.js"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6"
+  }
+}
