@@ -1,0 +1,34 @@
+Questions to ask and Assumptions:
+
+What type of file to produce? Csv, maybe some form of random datadump like json?
+
+As for the server, we cannot simply give public access. IPs (or subnets) should be whitelisted. We could use the credentials already stored on the SFTP server. but for the purposes of the prototype, we will use environment variables.
+
+The file is to be validated:
+	Make sure it is in a CSV or any other valid file type to avoid harmful executables to be uploaded. 
+	if the system is to communicate directly with the SFTP server, the credentials are to be encrypted (not required for this prototype).
+	Ensure the file matches naming convention if any is required. 
+	One could implement a virus scanner to ensure no malicious files are ingested into the 
+
+As for generation, I would assume that it would be based on client data in the real world, or it would require an ETL (Extract, Transform and Load) if the data is not formatted for the SFTP server
+For the purposes of this project, we will generate random names and numbers.
+
+For file upload and download, it would be cleaner and beneficial to create folders by the date of the files uploaded (eg. bank_billing_20261101_230715 has the date: 2026-11-01, so the directory will be 20261101).
+this ensures clear directory management. 
+
+as for the use of AI:
+I used it to ask what considerations with regards to handling sensitive files.
+	It suggested the use of mTLS. I left this out of the prototype so as not to complicate.
+	IP whitelisting, which i did implement on demonstration level.
+	It suggested file type checking and validation which i implemented
+	It suggested Logging evbery single ingestion event. Which is valid.
+	It did suggest wiping files that are held locally till either the file is uploaded or sent to client. That I implemented.
+	The AI did suggest using checksums, but i did not believe that would work in this prototype unless i have a front-end for it.
+	Encryption at Rest: This involves encrypting a file using a KMS (Key management service) server like AWS KMS. But i don't have AWS resources.
+
+
+As for the prototype:
+1. I implemented a generator with a row limit where a file will generate up to how many rows you want in a csv file (default is 50)
+2. I implemented an upload that takes the generated file and sends it to the SFTP server, but not before validating that the file is a csv (or JSON) with a valid filename.
+	2.1. The file is saved in a directory that the date in the filename has.
+3. I implemented a retrieve route where a client can retrieve the specified file from the SFTP server for download.
