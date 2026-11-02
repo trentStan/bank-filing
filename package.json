@@ -4,13 +4,24 @@
   "description": "This is a filing system that receives, validates and securely saves a sensitive file to an SFTP server",
   "license": "ISC",
   "author": "Trent Stanley",
-  "type": "commonjs",
+  "type": "module",
   "main": "main.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node main.js"
+    "start": "node --env-file=.env main.ts"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6"
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^26.6.6",
+    "@types/ssh2-sftp-client": "^9.0.6",
+    "ts-node": "^10.9.2"
+  },
+  "dependencies": {
+    "csv-parse": "^7.0.3",
+    "csv-writer": "^1.6.0",
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "ssh2-sftp-client": "^12.1.1"
   }
 }
